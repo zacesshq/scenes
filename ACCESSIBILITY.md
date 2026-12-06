@@ -188,7 +188,7 @@ seconds.
 
 ## Colour and contrast
 
-- Every colour starts from the Zacess palette, version 1.0.0, in all ten themes: the theme's
+- Every colour starts from the Zacess palette, version 1.2.0, in all ten themes: the theme's
   text, muted and accent colours, its syntax colours and its sixteen terminal colours or a mix of
   them. A few daylight colours in the built-in scenes are mixed partly towards a fixed hue (fire
   yellow, white snow and cloud, paper or a planet's bands) so they read as what they are; they are

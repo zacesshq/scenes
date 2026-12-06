@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
+### Changed
+
+- The embedded palette moves to [Zacess Themes 1.2.0](https://github.com/zacesshq/themes/releases/tag/v1.2.0), so every scene draws in the colours the themes ship today. Most of what moved is syntax colours, each theme's error colour and the terminal colours of Zacess High Contrast Light and Zacess Deep Contrast Light, which are darker and now all reach 7 to 1. Every scene still passes its contrast, flash and 256 colour checks in all ten themes.
+
+### Fixed
+
+- In `forest-stream` a leaf floating through a shaft of light keeps its own colour. The light used to wash it out. With the new Zacess Warm Light colours a washed out leaf could land on the same entry as the canopy in 256 colours.
+
 ## [1.1.0] - 2026-11-08
 
 ### Added
@@ -186,7 +196,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - The README, this changelog, the accessibility statement, the contributing guide, the security policy, the support guide, the code of conduct, a licensing notice for the Zacess mark and the palette, issue forms for a bug, a scene idea and an accessibility problem, a pull request template, CODEOWNERS and Dependabot for the actions and the Cargo dependencies.
 - `docs/scenes.md`, which describes every scene and its reduced motion behaviour.
 
-[Unreleased]: https://github.com/zacesshq/scenes/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/zacesshq/scenes/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/zacesshq/scenes/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/zacesshq/scenes/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/zacesshq/scenes/compare/v0.6.0...v1.0.0
 [0.6.0]: https://github.com/zacesshq/scenes/compare/v0.5.1...v0.6.0

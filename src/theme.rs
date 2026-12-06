@@ -434,7 +434,7 @@ mod tests {
     fn the_ten_themes_keep_the_palette_names() {
         let names: Vec<&str> = all().iter().map(|t| t.name).collect();
         assert_eq!(names, NAMES);
-        assert_eq!(PALETTE_VERSION, "1.0.0");
+        assert_eq!(PALETTE_VERSION, "1.2.0");
     }
 
     #[test]

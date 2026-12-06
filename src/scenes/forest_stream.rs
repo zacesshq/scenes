@@ -612,6 +612,14 @@ impl ForestStream {
                 let along = (x as f32 - y as f32 * 0.55) * 0.06 / scale + drift;
                 let shaft = noise(along, 0.5, 83);
                 if shaft > 0.56 {
+                    // a leaf on the water keeps its own colour in a shaft: a lightened leaf is no
+                    // longer a palette colour and can share the canopy's entry in 256 colours
+                    if canvas
+                        .get(x, y)
+                        .is_some_and(|under| c.leaves.contains(&under))
+                    {
+                        continue;
+                    }
                     let amount = ((shaft - 0.56) * 3.5 - fade * 0.5).clamp(0.0, 0.5);
                     blender.blend(canvas, x, y, c.light, amount);
                 }
