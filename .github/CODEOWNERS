@@ -1,2 +1,4 @@
-# every file is owned by the Zacess maintainers, so every pull request requests their review
+# CODEOWNERS
+# Every file in this repository is owned by the maintainers team.
+# This file exists so that any pull request automatically requests a review.
 * @zacesshq/maintainers @zaccesss
