@@ -86,14 +86,16 @@ jobs:
 
   release-targets:
     # the release builds compile Lua from source with each target's C compiler, so every
-    # target is built on each pull request rather than first meeting it at a release
+    # target is built on each pull request rather than first meeting it at a release. The Intel Mac
+    # one is built on Linux, because GitHub often has no Mac runner free and cancels the job. The
+    # macOS job above still builds and runs everything on a real Mac
     name: Release build ${{ matrix.target }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - target: x86_64-apple-darwin
-            os: macos-latest
+            os: ubuntu-latest
           - target: x86_64-unknown-linux-musl
             os: ubuntu-latest
           - target: aarch64-unknown-linux-musl
@@ -116,7 +118,23 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.target }}
-      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Set up the Apple cross linker
+        if: contains(matrix.target, 'apple')
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zigbuild"
+          "$RUNNER_TEMP/zigbuild/bin/pip" install --no-deps --require-hashes --only-binary :all: -r .github/zigbuild-requirements.txt
+          echo "$RUNNER_TEMP/zigbuild/bin" >> "$GITHUB_PATH"
+      - name: Build for Apple
+        if: contains(matrix.target, 'apple')
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          cargo zigbuild --release --locked --target "$TARGET"
+          # a wrong linker can leave a file that is not a Mac program, so the format is checked too
+          file "target/$TARGET/release/zacess-scenes" | tee /dev/stderr | grep -q 'Mach-O 64-bit'
+      - name: Build
+        if: ${{ !contains(matrix.target, 'apple') }}
+        run: cargo build --release --locked --target ${{ matrix.target }}
 
   msrv:
     name: Minimum Rust version
