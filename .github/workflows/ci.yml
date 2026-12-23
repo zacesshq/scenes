@@ -129,6 +129,9 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
+          # left unset, the linker asks for macOS 15. This keeps the oldest macOS that Rust supports
+          MACOSX_DEPLOYMENT_TARGET="$(rustc --print deployment-target --target "$TARGET" | cut -d= -f2)"
+          export MACOSX_DEPLOYMENT_TARGET
           cargo zigbuild --release --locked --target "$TARGET"
           # a wrong linker can leave a file that is not a Mac program, so the format is checked too
           file "target/$TARGET/release/zacess-scenes" | tee /dev/stderr | grep -q 'Mach-O 64-bit'
