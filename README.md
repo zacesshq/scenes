@@ -44,26 +44,9 @@ or off, `Space` pauses and `q` quits. Follow mode needs a one-line hook in the s
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph SETTINGS["Settings"]
-        FLAGS["Flags and<br/>environment variables"]
-        CONFIG["scenes.toml"]
-        THEME["Theme state file<br/>shared with the Zacess themes"]
-    end
-    subgraph FOLLOWED["What a scene can follow"]
-        BUILD["A project's own check<br/>bacon, npm, pytest, go, make"]
-        SHELL["The shell hook<br/>zsh, bash, fish, PowerShell"]
-    end
-    SETTINGS --> APP["zacess-scenes"]
-    BUILD -- "watch" --> APP
-    SHELL -- "follow" --> APP
-    APP --> SCENE["Scene<br/>built in or written in Lua"]
-    SCENE --> RENDER["Renderer<br/>palette roles at the theme floor,<br/>flash meter, reduced motion"]
-    RENDER --> TERM["Terminal frame<br/>with the status bar and captions"]
-    RENDER --> SVG["SVG still or JSON frames<br/>from snapshot"]
-    APP -- "pass, fail, recovered, typo" --> SOUND["Tones, background sound<br/>and desktop notifications"]
-```
+Settings come from flags, environment variables and `scenes.toml`. The theme comes from the file the Zacess themes
+share. With `watch` a scene follows a project's own check, such as `pytest` or `npm`. With `follow` it reacts to
+the commands in your shell. The same scene can be drawn in the terminal or saved as an SVG still or JSON frames.
 
 A scene never picks a colour of its own. It asks for a palette role (`text`, `muted`, `accent`,
 `blue` and so on) and the renderer looks that role up in the active theme, so every colour keeps
