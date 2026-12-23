@@ -25,7 +25,9 @@ jobs:
           - name: Linux
             os: ubuntu-latest
           - name: macOS
-            os: macos-latest
+            # GitHub often has no Apple silicon Mac free and cancels the job after 15 minutes. The Intel Macs are
+            # a separate pool. The check keeps its name because the branch rules ask for it by name
+            os: macos-26-intel
           - name: Windows
             os: windows-latest
     runs-on: ${{ matrix.os }}
